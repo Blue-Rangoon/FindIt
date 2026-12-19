@@ -1,1 +1,1 @@
-# FindIt---Lost-and-Found-Portal
+# FindIt - Lost and Found Portal

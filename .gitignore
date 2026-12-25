@@ -22,6 +22,7 @@ database/*.sqlite*
 
 # Environment variables and secrets
 .env
+.env.render
 .env.*
 !.env.example
 

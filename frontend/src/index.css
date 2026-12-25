@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand + neutrals (light theme) */
+  --color-cloud: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-inverse: #17212b;
+  --color-brand: #0095ff;
+  --color-brand-dark: #0078cf;
+  --color-brand-soft: #e8f5ff;
+  --color-accent: #ff2a00;
+  --color-accent-dark: #d62400;
+  --color-accent-soft: #fff0ec;
+  --color-ink: #17212b;
+  --color-muted: #64748b;
+  --color-line: #e5e7eb;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cloud);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dark theme — the entire palette flips through these overrides.     */
+/*  Every Tailwind utility resolves to var(--color-*), so overriding    */
+/*  them under .dark re-themes the whole application at once.          */
+/* ------------------------------------------------------------------ */
+.dark {
+  color-scheme: dark;
+
+  --color-cloud: #0b1117;
+  --color-surface: #121b24;
+  --color-ink: #e8eef5;
+  --color-muted: #93a6b9;
+  --color-line: #22303e;
+
+  --color-brand-soft: #0c2a44;
+  --color-brand-dark: #38acff;
+  --color-accent-soft: #33110a;
+  --color-accent-dark: #ff5c42;
+
+  /* pale backgrounds → dark panels, light text */
+  --color-slate-100: #1a2531;
+  --color-slate-200: #2c3a49;
+  --color-slate-300: #475569;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #a6b4c4;
+  --color-slate-700: #cbd5e1;
+
+  --color-red-50: #2c0b05;
+  --color-red-200: #7c2a1a;
+  --color-red-500: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+
+  --color-amber-50: #2a1d06;
+  --color-amber-200: #6b4a0e;
+  --color-amber-300: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-emerald-50: #06241b;
+  --color-emerald-200: #14664b;
+  --color-emerald-500: #34d399;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+
+  --color-sky-50: #07243a;
+  --color-sky-200: #175e80;
+  --color-sky-500: #38bdf8;
+  --color-sky-700: #7dd3fc;
+
+  --color-indigo-50: #151c40;
+  --color-indigo-200: #3730a3;
+  --color-indigo-500: #818cf8;
+  --color-indigo-700: #a5b4fc;
+
+  --color-teal-50: #04231f;
+  --color-teal-200: #14665e;
+  --color-teal-500: #2dd4bf;
+  --color-teal-700: #5eead4;
+}
+
+::selection {
+  background: #0095ff;
+  color: #fff;
+}
+
+/* Slim, neutral scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.dark * {
+  scrollbar-color: #33445a transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: #33445a;
+}
+
+/* Subtle entrance for cards & pages.
+   Uses `backwards` (not `both`) so `transform` is cleared once done —
+   otherwise it traps `position: fixed` modals/drawers inside the wrapper. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.3s ease backwards;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.animate-drawer {
+  animation: slide-in-right 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade {
+  animation: fade-in 0.25s ease both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.25s ease both;
+}
+
+/* Skeleton shimmer (light + dark) */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eef1f4 25%, #e2e8f0 50%, #eef1f4 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, #16202b 25%, #1e2b38 50%, #16202b 75%);
+  background-size: 800px 100%;
+}
+
+/* Hide number input arrows for cleaner fields */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

@@ -180,9 +180,9 @@ export function Footer() {
   const socials = [
     { icon: "bi-github", label: "GitHub", href: "https://github.com/Blue-Rangoon/FindIt" },
     { icon: "bi-linkedin", label: "LinkedIn", href: "https://linkedin.com" },
-    { icon: "bi-instagram", label: "Instagram", href: "https://instagram.com" },
-    { icon: "bi-facebook", label: "Facebook", href: "https://facebook.com" },
-    { icon: "bi-twitter-x", label: "X (Twitter)", href: "https://x.com" },
+    // { icon: "bi-instagram", label: "Instagram", href: "https://instagram.com" },
+    // { icon: "bi-facebook", label: "Facebook", href: "https://facebook.com" },
+    // { icon: "bi-twitter-x", label: "X (Twitter)", href: "https://x.com" },
   ];
   return (
     <footer className="border-t border-line bg-surface">
